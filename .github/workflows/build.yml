@@ -36,14 +36,17 @@ jobs:
         shell: bash
         run: |
           mkdir -p artifacts
-          zip -j "artifacts/JolafGDPS-${{ matrix.target }}.zip" "${{ steps.geode-build.outputs.build-output }}"
+          zip -j "artifacts/JolafGDPS-${{ matrix.target }}.zip" "${{ steps.geode-build.outputs.build-output }}"/*.geode
 
       - name: Package ZIP on Windows
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path artifacts | Out-Null
-          Compress-Archive -LiteralPath "${{ steps.geode-build.outputs.build-output }}" -DestinationPath "artifacts/JolafGDPS-${{ matrix.target }}.zip" -Force
+          $buildOutput = "${{ steps.geode-build.outputs.build-output }}"
+          $geodeFiles = Get-ChildItem -LiteralPath $buildOutput -Filter *.geode -File
+          if (-not $geodeFiles) { throw "No .geode file found in $buildOutput" }
+          Compress-Archive -LiteralPath $geodeFiles.FullName -DestinationPath "artifacts/JolafGDPS-${{ matrix.target }}.zip" -Force
 
       - name: Upload ZIP artifact
         uses: actions/upload-artifact@v4
