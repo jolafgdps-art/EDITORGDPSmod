@@ -1,0 +1,53 @@
+name: Build Jolaf GDPS
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build ${{ matrix.target }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: Android64
+            os: ubuntu-latest
+          - target: Win64
+            os: windows-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Build Geode mod
+        id: geode-build
+        uses: geode-sdk/build-geode-mod@main
+        with:
+          sdk: 6.0.0
+          target: ${{ matrix.target }}
+
+      - name: Package ZIP on Linux
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          mkdir -p artifacts
+          zip -j "artifacts/JolafGDPS-${{ matrix.target }}.zip" "${{ steps.geode-build.outputs.build-output }}"
+
+      - name: Package ZIP on Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path artifacts | Out-Null
+          Compress-Archive -LiteralPath "${{ steps.geode-build.outputs.build-output }}" -DestinationPath "artifacts/JolafGDPS-${{ matrix.target }}.zip" -Force
+
+      - name: Upload ZIP artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: JolafGDPS-${{ matrix.target }}-2.2091
+          path: artifacts/*.zip
+          if-no-files-found: error

@@ -1,0 +1,4 @@
+.geode
+build/
+cmake-build-*/
+.vs/
