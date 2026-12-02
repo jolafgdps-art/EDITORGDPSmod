@@ -22,6 +22,10 @@ Al iniciar sesión, los datos de la cuenta GDPS se envían al dominio configurad
 
 GitHub Actions compila ambas plataformas y crea un ZIP que contiene el archivo .geode. En la pestaña Actions abre la ejecución de Build EDITOR GDPS y descarga el artefacto de tu plataforma.
 
+## Release de GitHub
+
+El workflow Release EDITOR GDPS publica la versión 1.0.0 en el repositorio con archivos .geode directos y ZIPs para Android64 y Windows x64. Para crearla, ejecuta el workflow desde Actions y usa una ejecución exitosa de Build EDITOR GDPS. No se envía al índice público de Geode.
+
 ## Distribución
 
 El índice público de Geode no admite mods hechos para un único GDPS. Este repositorio queda preparado para compilar y distribuir los paquetes; para aparecer en el índice habría que convertirlo en compatible con varios servidores.

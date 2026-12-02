@@ -1,0 +1,58 @@
+name: Release EDITOR GDPS
+
+on:
+  workflow_dispatch:
+    inputs:
+      build_run_id:
+        description: ID de la ejecución exitosa de Build EDITOR GDPS
+        required: true
+        default: "46775566730"
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  release:
+    name: Publish EDITOR GDPS v1.0.0
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download verified build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: EditorGDPS-*-2.2091
+          path: release-input
+          merge-multiple: true
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: ${{ inputs.build_run_id }}
+
+      - name: Prepare direct Geode packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p release-assets
+          android_zip="$(find release-input -type f -name 'EditorGDPS-Android64.zip' -print -quit)"
+          win_zip="$(find release-input -type f -name 'EditorGDPS-Win64.zip' -print -quit)"
+          test -n "$android_zip"
+          test -n "$win_zip"
+          cp "$android_zip" release-assets/EditorGDPS-Android64.zip
+          cp "$win_zip" release-assets/EditorGDPS-Win64.zip
+          unzip -p "$android_zip" '*.geode' > release-assets/EditorGDPS-Android64-2.2091.geode
+          unzip -p "$win_zip" '*.geode' > release-assets/EditorGDPS-Win64-2.2091.geode
+          test -s release-assets/EditorGDPS-Android64-2.2091.geode
+          test -s release-assets/EditorGDPS-Win64-2.2091.geode
+
+      - name: Create public GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          gh release create v1.0.0 \
+            release-assets/EditorGDPS-Android64-2.2091.geode \
+            release-assets/EditorGDPS-Win64-2.2091.geode \
+            release-assets/EditorGDPS-Android64.zip \
+            release-assets/EditorGDPS-Win64.zip \
+            --title "EDITOR GDPS v1.0.0" \
+            --target jolaf/gdps-geode-v6 \
+            --notes "EDITOR GDPS 1.0.0 para Geode 6.0.0 y Geometry Dash 2.2091. Se conecta exclusivamente a gdps23.5v.pl. Descarga el .geode directo o el ZIP de tu plataforma."
