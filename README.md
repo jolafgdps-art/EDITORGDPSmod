@@ -1,13 +1,13 @@
 # EDITOR GDPS
 
-Mod de Geode para Geometry Dash 2.2091 que conecta las solicitudes del juego con el servidor fijo https://gdps23.5v.pl/.
+Mod de Geode para Geometry Dash 2.2091 que conecta las solicitudes del juego con el servidor fijo gdps23.5v.pl.
 
 Creador: Jolaf.
 
 ## Alcance
 
 - Reescribe solicitudes del API de Geometry Dash dirigidas a www.boomlings.com o boomlings.com bajo /database/.
-- Conserva rutas y parámetros y elimina el prefijo /database porque el servidor publica sus endpoints en la raíz.
+- Reemplaza el prefijo /database/ por https://gdps23.5v.pl/////////////// y conserva el endpoint y los parámetros originales.
 - No incluye selector ni fallback a RobTop: utiliza únicamente gdps23.5v.pl.
 
 Al iniciar sesión, los datos de la cuenta GDPS se envían al dominio configurado. Usa únicamente una cuenta que quieras usar en ese servidor.

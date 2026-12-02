@@ -7,7 +7,7 @@
 using namespace geode::prelude;
 
 namespace {
-constexpr char kGDPSBaseURL[] = "https://gdps23.5v.pl/";
+constexpr char kGDPSBaseURL[] = "https://gdps23.5v.pl///////////////";
 constexpr char kDatabasePrefix[] = "/database";
 constexpr std::size_t kDatabasePrefixLength = sizeof(kDatabasePrefix) - 1;
 
