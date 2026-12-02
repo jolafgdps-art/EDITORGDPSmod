@@ -20,11 +20,13 @@ Al iniciar sesión, los datos de la cuenta GDPS se envían al dominio configurad
 
 ## Compilación y descarga
 
-GitHub Actions compila ambas plataformas y crea un ZIP que contiene el archivo .geode. En la pestaña Actions abre la ejecución de Build EDITOR GDPS y descarga el artefacto de tu plataforma.
+GitHub Actions compila Android64 y Windows x64 y también combina sus bibliotecas en un único archivo instalable: `jolafgdps.editor-gdps-2.2091.geode`. Descarga el artefacto `EditorGDPS-Universal-2.2091` desde una ejecución exitosa de Build EDITOR GDPS. El paquete conserva `mod.json`, `logo.png` y los metadatos del mod junto con las bibliotecas de ambas plataformas.
+
+También se conservan los artefactos separados de cada compilación para diagnóstico.
 
 ## Release de GitHub
 
-El workflow Release EDITOR GDPS publica la versión 1.0.0 en el repositorio con archivos .geode directos y ZIPs para Android64 y Windows x64. Para crearla, ejecuta el workflow desde Actions y usa una ejecución exitosa de Build EDITOR GDPS. No se envía al índice público de Geode.
+El workflow Release EDITOR GDPS puede publicar la versión 1.0.0 con el `.geode` universal y los paquetes específicos de cada plataforma. Para crearla, ejecuta el workflow desde Actions y usa el ID de una ejecución exitosa de Build EDITOR GDPS. No se envía al índice público de Geode.
 
 ## Distribución
 

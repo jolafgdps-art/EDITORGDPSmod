@@ -6,7 +6,6 @@ on:
       build_run_id:
         description: ID de la ejecución exitosa de Build EDITOR GDPS
         required: true
-        default: "46775566730"
 
 permissions:
   actions: read
@@ -26,6 +25,14 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           run-id: ${{ inputs.build_run_id }}
 
+      - name: Download universal Geode package
+        uses: actions/download-artifact@v4
+        with:
+          name: EditorGDPS-Universal-2.2091
+          path: release-input/universal
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: ${{ inputs.build_run_id }}
+
       - name: Prepare direct Geode packages
         shell: bash
         run: |
@@ -41,6 +48,9 @@ jobs:
           unzip -p "$win_zip" '*.geode' > release-assets/EditorGDPS-Win64-2.2091.geode
           test -s release-assets/EditorGDPS-Android64-2.2091.geode
           test -s release-assets/EditorGDPS-Win64-2.2091.geode
+          universal_geode="$(find release-input/universal -type f -name 'jolafgdps.editor-gdps-2.2091.geode' -print -quit)"
+          test -n "$universal_geode"
+          cp "$universal_geode" release-assets/jolafgdps.editor-gdps-2.2091.geode
 
       - name: Create public GitHub Release
         env:
@@ -49,10 +59,11 @@ jobs:
         shell: bash
         run: |
           gh release create v1.0.0 \
+            release-assets/jolafgdps.editor-gdps-2.2091.geode \
             release-assets/EditorGDPS-Android64-2.2091.geode \
             release-assets/EditorGDPS-Win64-2.2091.geode \
             release-assets/EditorGDPS-Android64.zip \
             release-assets/EditorGDPS-Win64.zip \
             --title "EDITOR GDPS v1.0.0" \
             --target jolaf/gdps-geode-v6 \
-            --notes "EDITOR GDPS 1.0.0 para Geode 6.0.0 y Geometry Dash 2.2091. Se conecta exclusivamente a gdps23.5v.pl. Descarga el .geode directo o el ZIP de tu plataforma."
+            --notes "EDITOR GDPS 1.0.0 para Geode 6.0.0 y Geometry Dash 2.2091 en Android64 y Windows x64. Descarga el .geode universal para ambas plataformas o el .geode específico de tu plataforma. Se conecta exclusivamente a gdps23.5v.pl."

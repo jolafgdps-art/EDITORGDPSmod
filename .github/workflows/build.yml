@@ -54,3 +54,55 @@ jobs:
           name: EditorGDPS-${{ matrix.target }}-2.2091
           path: artifacts/*.zip
           if-no-files-found: error
+
+  package-universal:
+    name: Package Android and Windows in one Geode file
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Download platform build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: EditorGDPS-*-2.2091
+          path: platform-artifacts
+          merge-multiple: false
+
+      - name: Assemble and validate universal Geode package
+        shell: bash
+        run: |
+          set -euo pipefail
+          android_zip="platform-artifacts/EditorGDPS-Android64-2.2091/EditorGDPS-Android64.zip"
+          windows_zip="platform-artifacts/EditorGDPS-Win64-2.2091/EditorGDPS-Win64.zip"
+          test -f "$android_zip"
+          test -f "$windows_zip"
+
+          mkdir -p platform-build/android platform-build/windows geode-package output
+          unzip -q "$android_zip" -d platform-build/android
+          unzip -q "$windows_zip" -d platform-build/windows
+          android_mod="$(find platform-build/android -type f -name '*.geode' -print -quit)"
+          windows_mod="$(find platform-build/windows -type f -name '*.geode' -print -quit)"
+          test -n "$android_mod"
+          test -n "$windows_mod"
+
+          # Keep each platform's native library, plus the shared Geode metadata and assets.
+          unzip -oq "$android_mod" -d geode-package
+          unzip -oq "$windows_mod" -d geode-package
+          test -s geode-package/jolafgdps.editor-gdps.android64.so
+          test -s geode-package/jolafgdps.editor-gdps.dll
+          test -s geode-package/mod.json
+          test -s geode-package/logo.png
+          jq -e '.geode == "6.0.0" and .gd.android == "2.2091" and .gd.win == "2.2091"' geode-package/mod.json > /dev/null
+
+          (cd geode-package && zip -X -q -r ../output/jolafgdps.editor-gdps-2.2091.geode .)
+          unzip -t output/jolafgdps.editor-gdps-2.2091.geode
+          unzip -Z1 output/jolafgdps.editor-gdps-2.2091.geode | grep -Fxq 'jolafgdps.editor-gdps.android64.so'
+          unzip -Z1 output/jolafgdps.editor-gdps-2.2091.geode | grep -Fxq 'jolafgdps.editor-gdps.dll'
+          unzip -Z1 output/jolafgdps.editor-gdps-2.2091.geode | grep -Fxq 'mod.json'
+          unzip -Z1 output/jolafgdps.editor-gdps-2.2091.geode | grep -Fxq 'logo.png'
+
+      - name: Upload universal Geode package
+        uses: actions/upload-artifact@v4
+        with:
+          name: EditorGDPS-Universal-2.2091
+          path: output/jolafgdps.editor-gdps-2.2091.geode
+          if-no-files-found: error
