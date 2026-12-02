@@ -1,4 +1,4 @@
-name: Build Jolaf GDPS
+name: Build EDITOR GDPS
 
 on:
   push:
@@ -36,7 +36,7 @@ jobs:
         shell: bash
         run: |
           mkdir -p artifacts
-          zip -j "artifacts/JolafGDPS-${{ matrix.target }}.zip" "${{ steps.geode-build.outputs.build-output }}"/*.geode
+          zip -j "artifacts/EditorGDPS-${{ matrix.target }}.zip" "${{ steps.geode-build.outputs.build-output }}"/*.geode
 
       - name: Package ZIP on Windows
         if: runner.os == 'Windows'
@@ -46,11 +46,11 @@ jobs:
           $buildOutput = "${{ steps.geode-build.outputs.build-output }}"
           $geodeFiles = Get-ChildItem -LiteralPath $buildOutput -Filter *.geode -File
           if (-not $geodeFiles) { throw "No .geode file found in $buildOutput" }
-          Compress-Archive -LiteralPath $geodeFiles.FullName -DestinationPath "artifacts/JolafGDPS-${{ matrix.target }}.zip" -Force
+          Compress-Archive -LiteralPath $geodeFiles.FullName -DestinationPath "artifacts/EditorGDPS-${{ matrix.target }}.zip" -Force
 
       - name: Upload ZIP artifact
         uses: actions/upload-artifact@v4
         with:
-          name: JolafGDPS-${{ matrix.target }}-2.2091
+          name: EditorGDPS-${{ matrix.target }}-2.2091
           path: artifacts/*.zip
           if-no-files-found: error

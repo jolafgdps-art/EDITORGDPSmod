@@ -11,7 +11,7 @@ constexpr char kGDPSBaseURL[] = "https://gdps23.5v.pl/";
 constexpr char kDatabasePrefix[] = "/database";
 constexpr std::size_t kDatabasePrefixLength = sizeof(kDatabasePrefix) - 1;
 
-std::string redirectToJolafGDPS(const char* rawURL) {
+std::string redirectToEditorGDPS(const char* rawURL) {
     if (!rawURL) return {};
 
     const std::string url(rawURL);
@@ -50,7 +50,7 @@ std::string redirectToJolafGDPS(const char* rawURL) {
 class $modify(CCHttpClient) {
     void send(CCHttpRequest* request) {
         if (request) {
-            const auto redirected = redirectToJolafGDPS(request->getUrl());
+            const auto redirected = redirectToEditorGDPS(request->getUrl());
             if (!redirected.empty()) {
                 request->setUrl(redirected.c_str());
             }

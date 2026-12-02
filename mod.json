@@ -3,7 +3,7 @@
   "gd": { "win": "2.2091", "android": "2.2091" },
   "version": "1.0.0",
   "id": "jolafgdps.editor-gdps",
-  "name": "Jolaf GDPS",
+  "name": "EDITOR GDPS",
   "developers": ["Jolaf"],
   "description": "Enruta Geometry Dash al GDPS fijo gdps23.5v.pl.",
   "tags": ["online", "utility"],
