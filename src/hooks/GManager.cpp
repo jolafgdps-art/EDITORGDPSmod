@@ -26,13 +26,18 @@ class $modify(EditorGDPSGameManager, GManager) {
 
             const auto saveDirectory =
                 geode::dirs::getSaveDir() / "gdpses" / "editor-gdps";
-            std::error_code error;
-            std::filesystem::create_directories(saveDirectory.toStdPath(), error);
-            if (error) {
-                log::error(
-                    "Could not prepare the isolated GDPS save directory: {}",
-                    error.message()
-                );
+            const auto nativeSaveDirectory = saveDirectory.toStdPath();
+            if (nativeSaveDirectory.isErr()) {
+                log::error("Could not convert the isolated GDPS save path.");
+            } else {
+                std::error_code error;
+                std::filesystem::create_directories(*nativeSaveDirectory, error);
+                if (error) {
+                    log::error(
+                        "Could not prepare the isolated GDPS save directory: {}",
+                        error.message()
+                    );
+                }
             }
 
             m_fileName = fmt::format(
