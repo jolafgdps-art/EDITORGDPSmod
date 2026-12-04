@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   release:
-    name: Publish EDITOR GDPS v1.0.0
+    name: Publish EDITOR GDPS v1.1.0
     runs-on: ubuntu-latest
     steps:
       - name: Download verified build artifacts
@@ -58,12 +58,12 @@ jobs:
           GH_REPO: ${{ github.repository }}
         shell: bash
         run: |
-          gh release create v1.0.0 \
+          gh release create v1.1.0 \
             release-assets/jolafgdps.editor-gdps-2.2091.geode \
             release-assets/EditorGDPS-Android64-2.2091.geode \
             release-assets/EditorGDPS-Win64-2.2091.geode \
             release-assets/EditorGDPS-Android64.zip \
             release-assets/EditorGDPS-Win64.zip \
-            --title "EDITOR GDPS v1.0.0" \
+            --title "EDITOR GDPS v1.1.0" \
             --target jolaf/gdps-geode-v6 \
-            --notes "EDITOR GDPS 1.0.0 para Geode 6.0.0 y Geometry Dash 2.2091 en Android64 y Windows x64. Descarga el .geode universal para ambas plataformas o el .geode específico de tu plataforma. Se conecta exclusivamente a gdps23.5v.pl."
+            --notes "EDITOR GDPS 1.1.0 para Geode 6.0.0 y Geometry Dash 2.2091 en Android64 y Windows x64. Alterna entre RobTop y gdps23.5v.pl con perfiles y partidas separadas. Descarga el .geode universal o el paquete de tu plataforma."
